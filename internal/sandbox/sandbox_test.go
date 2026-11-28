@@ -549,6 +549,8 @@ func TestImportThemeAndDependencyManifests(t *testing.T) {
 	_ = os.WriteFile(filepath.Join(source, "package.json"), []byte(`{"engines":{"node":"^20"},"scripts":{"build":"fixture-build"}}`), 0644)
 	_ = os.WriteFile(filepath.Join(source, "package-lock.json"), []byte(`{}`), 0644)
 	_ = os.WriteFile(filepath.Join(source, "build.sh"), []byte("#!/bin/sh\nexit 0\n"), 0755)
+	_ = os.MkdirAll(filepath.Join(source, "packages", "fixture"), 0755)
+	_ = os.WriteFile(filepath.Join(source, "packages", "fixture", "composer.json"), []byte(`{"require":{}}`), 0644)
 	f := fake()
 	m, _ := New(t.TempDir(), f)
 	req := request("Theme")

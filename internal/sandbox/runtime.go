@@ -208,7 +208,7 @@ func (r Runtime) provision(ctx context.Context, s *Site, migration bool) error {
 			return err
 		}
 		// One imported theme/plugin can be activated without changing a complete site's configuration.
-		if !migration && len(s.WorkDirs) == 1 {
+		if !migration && len(s.WorkDirs) > 0 {
 			parts := strings.Split(filepath.ToSlash(s.WorkDirs[0]), "/")
 			if len(parts) == 3 && parts[0] == "wp-content" {
 				kind := "plugin"
