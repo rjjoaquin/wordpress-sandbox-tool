@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' http://wails.localhost ws://wails.localhost">
+  <title>WordPress Sandbox</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div><p class="eyebrow">LOCAL DEVELOPMENT</p><h1>WordPress Sandbox</h1></div>
+    <button id="stop-all" class="danger" disabled>Stop all</button>
+  </header>
+  <main>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <div id="runtime-banner" role="status" hidden><span id="runtime-message"></span><button id="retry-runtime">Check again</button></div>
+    <section aria-labelledby="installations-heading">
+      <div class="section-title"><h2 id="installations-heading">Installations</h2><button id="new-site" class="primary" disabled>Create / Import</button></div>
+      <p id="loading">Checking environments…</p>
+      <p id="empty" hidden>Your installations will appear here.</p>
+      <div id="sites"></div>
+    </section>
+  </main>
+  <dialog id="site-dialog">
+    <form id="site-form">
+      <div class="section-title"><h2 id="dialog-title">Create installation</h2><button type="button" id="close-dialog" aria-label="Close">×</button></div>
+      <label id="name-label">Name<input name="name" required maxlength="100" autocomplete="off"></label>
+      <div id="import-fields">
+        <label>Source<select name="sourceType"><option value="fresh">Fresh WordPress</option><option value="github">GitHub repository</option><option value="zip">ZIP archive</option><option value="folder">Local folder (copied)</option></select></label>
+        <div id="source-field" hidden><label>Project source<div class="source-row"><input name="source" autocomplete="off" placeholder="https://github.com/owner/repository"><button id="browse" type="button">Browse</button></div></label></div>
+      </div>
+      <div class="form-grid">
+        <label>PHP<select name="php" required></select></label>
+        <label>WordPress<input name="wordpress" value="latest" required placeholder="latest or a version number"></label>
+        <label>Database<select name="database"><option value="mariadb">MariaDB</option><option value="mysql">MySQL</option></select></label>
+        <label>Database version<select name="databaseVersion" required></select></label>
+      </div>
+      <div id="admin-fields">
+        <h3>WordPress administrator</h3>
+        <div class="form-grid"><label>Username<input name="adminUser" value="admin" required autocomplete="username"></label><label>Email<input type="email" name="adminEmail" value="admin@example.test" required></label></div>
+        <label>Password<input type="password" name="adminPassword" required autocomplete="new-password"></label>
+        <p class="hint">Used for fresh databases. Imported databases retain their existing accounts.</p>
+      </div>
+      <p id="version-note" class="hint" hidden>The existing files and database are preserved until the new environment is ready.</p>
+      <p id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" id="cancel-dialog">Cancel</button><button class="primary" id="submit-site">Create and start</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
