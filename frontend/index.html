@@ -9,20 +9,20 @@
 </head>
 <body>
   <header>
-    <div><p class="eyebrow">LOCAL DEVELOPMENT</p><h1>WordPress Sandbox</h1></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span><div><h1>WordPress Sandbox</h1><p class="eyebrow">Local development</p></div></div>
     <button id="stop-all" class="danger" disabled>Stop all</button>
   </header>
   <main>
     <div id="notice" role="status" aria-live="polite" hidden></div>
     <div id="runtime-banner" role="status" hidden><span id="runtime-message"></span><button id="retry-runtime">Check again</button></div>
     <section aria-labelledby="installations-heading">
-      <div class="section-title"><h2 id="installations-heading">Installations</h2><button id="new-site" class="primary" disabled>Create / Import</button></div>
+      <div class="section-title"><h2 id="installations-heading">Installations</h2><button id="new-site" class="primary" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Create / Import</button></div>
       <p id="loading">Checking environments…</p>
       <p id="empty" hidden>Your installations will appear here.</p>
       <div id="sites"></div>
     </section>
   </main>
-  <dialog id="site-dialog">
+  <dialog id="site-dialog" aria-labelledby="dialog-title">
     <form id="site-form">
       <div class="section-title"><h2 id="dialog-title">Create installation</h2><button type="button" id="close-dialog" aria-label="Close">×</button></div>
       <label id="name-label">Name<input name="name" required maxlength="100" autocomplete="off"></label>

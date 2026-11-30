@@ -56,9 +56,18 @@ function openForm(site = null) {
   $('#site-dialog').showModal();
 }
 
+function icon(paths) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  for (const [key, value] of Object.entries({viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false'})) svg.setAttribute(key, value);
+  for (const d of paths) { const path = document.createElementNS(ns, 'path'); path.setAttribute('d', d); svg.append(path); }
+  return svg;
+}
+
 function button(text, action, id, disabled = false) {
   const node = document.createElement('button');
-  node.textContent = text;
+  const paths = {start: ['M8 5v14l11-7Z'], stop: ['M6 6h12v12H6Z'], open: ['M14 3h7v7M21 3l-9 9M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5'], versions: ['M4 7h16M4 12h16M4 17h16M8 5v4M15 10v4M10 15v4']};
+  node.append(icon(paths[action]), document.createTextNode(text));
   node.dataset.action = action;
   node.dataset.id = id;
   node.disabled = disabled;
@@ -76,15 +85,19 @@ function render() {
     const top = document.createElement('div'); top.className = 'site-top';
     const name = document.createElement('h3'); name.textContent = site.name;
     const badge = document.createElement('span'); badge.className = `badge ${site.status}`; badge.textContent = site.status;
-    top.append(name, badge);
-    const versions = document.createElement('p'); versions.className = 'versions';
-    versions.textContent = `PHP ${site.versions.php} · WordPress ${site.versions.wordpress} · ${site.versions.database === 'mysql' ? 'MySQL' : 'MariaDB'} ${site.versions.databaseVersion}`;
+    const identity = document.createElement('div'); identity.className = 'site-identity';
+    const mark = document.createElement('span'); mark.className = 'site-icon'; mark.append(icon(['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z','M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20']));
+    const details = document.createElement('div'); details.className = 'site-name';
+    const address = document.createElement('span'); address.className = 'url'; address.textContent = `localhost:${site.port}`;
+    details.append(name, address); identity.append(mark, details); top.append(identity, badge);
+    const versions = document.createElement('div'); versions.className = 'versions';
+    for (const value of [`PHP ${site.versions.php}`, `WordPress ${site.versions.wordpress}`, `${site.versions.database === 'mysql' ? 'MySQL' : 'MariaDB'} ${site.versions.databaseVersion}`]) {
+      const chip = document.createElement('span'); chip.className = 'version-chip'; chip.textContent = value; versions.append(chip);
+    }
     const message = document.createElement('p'); message.className = 'message'; message.textContent = site.message;
     const actions = document.createElement('div'); actions.className = 'site-actions';
     const busy = site.status === 'working' || site.status === 'stopping';
     actions.append(button('Start', 'start', site.id, busy || site.status === 'running'), button('Stop', 'stop', site.id, site.status === 'stopped' || site.status === 'stopping'), button('Open site', 'open', site.id, site.status !== 'running'), button('Versions', 'versions', site.id, busy || !site.initialized));
-    const address = document.createElement('span'); address.className = 'url'; address.textContent = `localhost:${site.port}`;
-    actions.append(address);
     node.append(top, versions, message, actions);
     return node;
   }));
